@@ -11,8 +11,21 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+import { getHealthStatus } from "./health";
+
 export default {
+	// waiting for a promise (response) -> fetch calls on the Worker, so this is testing
+	// if the Worker can respond if it finds a path in the given url
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
+		const url = new URL(request.url);
+	
+		if (url.pathname === '/api/health') {
+			return Response.json(getHealthStatus())
+		}
+
+		return new Response('Not Found', {
+			status: 404
+		})
+		 
 	},
 } satisfies ExportedHandler<Env>;
