@@ -11,21 +11,28 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
-import { getHealthStatus } from "./health";
+import { albumsHandler } from "./albums-handler";
+import { healthHandler } from "./health-handler";
+import { routeRequest } from "./router";
 
 export default {
 	// waiting for a promise (response) -> fetch calls on the Worker, so this is testing
 	// if the Worker can respond if it finds a path in the given url
 	async fetch(request, env, ctx): Promise<Response> {
-		const url = new URL(request.url);
+		const route = routeRequest(request)
 	
-		if (url.pathname === '/api/health') {
-			return Response.json(getHealthStatus())
-		}
+		switch (route) {
+			case 'health':
+				return healthHandler();
 
-		return new Response('Not Found', {
-			status: 404
-		})
+			case 'albums':
+				return albumsHandler();	
+
+			default:
+				return new Response('Not Found', {
+					status: 404
+				})	
+		}
 		 
 	},
 } satisfies ExportedHandler<Env>;
