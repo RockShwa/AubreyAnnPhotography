@@ -13,6 +13,7 @@
 
 import { albumsHandler } from "./albums-handler";
 import { healthHandler } from "./health-handler";
+import { localAlbumRepository } from "./in-memory-album-repository";
 import { routeRequest } from "./router";
 
 export default {
@@ -20,13 +21,14 @@ export default {
 	// if the Worker can respond if it finds a path in the given url
 	async fetch(request, env, ctx): Promise<Response> {
 		const route = routeRequest(request)
+		const repository = new localAlbumRepository()
 	
 		switch (route) {
 			case 'health':
 				return healthHandler();
 
 			case 'albums':
-				return albumsHandler();	
+				return albumsHandler(repository);	
 
 			default:
 				return new Response('Not Found', {

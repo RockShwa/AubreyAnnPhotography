@@ -1,14 +1,7 @@
+import { AlbumRepository } from "./album-repository";
 import { Album } from "./types";
 
-export function getAlbums(): Album[] {
-    return [
-        {
-            id: 'summer-wedding',
-            title: 'Summer Wedding'
-        },
-        {
-            id: 'downtown-food',
-            title: 'Downtown Food'
-        }
-    ]
+// the interface AlbumRepository lets me pass in a mocked repo of photos or the real R2
+export async function getAlbums(repository: AlbumRepository): Promise<Album[]> {
+    return await repository.getAll()
 }

@@ -1,11 +1,7 @@
-export function albumsHandler(): Response {
-    return Response.json([
-        {
-            id: 'summer-wedding',
-            title: 'Summer Wedding'
-        },
-        {
-            id: 'downtown-food',
-            title: 'Downtown Food'
-        }])
+import { AlbumRepository } from "./album-repository";
+import { getAlbums } from "./albums";
+
+export async function albumsHandler(repository: AlbumRepository): Promise<Response> {
+    const albums = await getAlbums(repository)
+    return Response.json(albums)
 }    
