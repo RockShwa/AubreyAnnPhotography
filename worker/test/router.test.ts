@@ -31,4 +31,48 @@ describe('routeRequest', () => {
 
         expect(routeRequest(request)).toBe('not-found');
     });
+
+    it('does not route POST requests to the summer-wedding endpoint', () => {
+        const request = new Request('http://example.com/api/albums/summer-wedding', {
+            method: 'POST'
+        });
+
+        expect(routeRequest(request)).toBe('not-found');
+    });
+
+    it('does not route POST requests to the health endpoint', () => {
+        const request = new Request('http://example.com/api/health', {
+            method: 'POST'
+        });
+
+        expect(routeRequest(request)).toBe('not-found');
+    });
+
+    it('GET request routes to individual albums', () => {
+        const request = new Request('http://example.com/api/albums/summer-wedding')
+
+        expect(routeRequest(request)).toEqual({
+                type: 'album',
+                id: 'summer-wedding'
+            }
+        )
+    })
+
+    it('returns not-found if endpoint has a trailing slash', () => {
+        const request = new Request('http://example.com/api/albums/summer-wedding/')
+
+        expect(routeRequest(request)).toEqual('not-found')
+    })
+
+    it('returns not-found if endpoint is empty', () => {
+        const request = new Request('http://example.com/api/albums/')
+
+        expect(routeRequest(request)).toEqual('not-found')
+    })
+
+    it('returns not-found if an endpoint contains a slash', () => {
+        const request = new Request('http://example.com/api/albums/a/b')
+
+        expect(routeRequest(request)).toEqual('not-found')
+    })
 })
