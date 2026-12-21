@@ -14,7 +14,8 @@ describe('albumHandler', () => {
                     id, // returns given id
                     title: 'Fake Album',
                     description: 'fake',
-                    photos: []
+                    photos: [],
+                    coverPhotoId: 'fake-01'
                 }
             }
 
@@ -27,8 +28,9 @@ describe('albumHandler', () => {
             {
                 id: 'fake-album',
                 title: 'Fake Album',
-                    description: 'fake',
-                    photos: []
+                description: 'fake',
+                photos: [],
+                coverPhotoId: 'fake-01'
             })
     })
 

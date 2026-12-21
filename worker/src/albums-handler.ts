@@ -1,7 +1,7 @@
 import { AlbumRepository } from "./album-repository";
-import { getAlbums } from "./albums";
+import { getAlbumSummaries } from "./albums";
 
 export async function albumsHandler(repository: AlbumRepository): Promise<Response> {
-    const albums = await getAlbums(repository)
+    const albums = await getAlbumSummaries(repository)
     return Response.json(albums)
 }    

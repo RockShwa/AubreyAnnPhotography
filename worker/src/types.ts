@@ -2,13 +2,20 @@ export type Album = {
     id: string,
     title: string,
     description: string,
-    photos: Photo[]
+    photos: Photo[],
+    coverPhotoId: string
 }
 
 export type Photo = {
     id: string,
     key: string, // lookup key, either a filename or R2 key
-    alt_text: string,
+    altText: string,
     width: number,
     height: number
+}
+
+export type AlbumSummary = {
+    id: string,
+    title: string,
+    coverPhoto: Photo
 }

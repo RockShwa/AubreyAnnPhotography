@@ -3,19 +3,34 @@ import { LocalAlbumRepository } from '../src/local-album-repository';
 import { Photo } from '../src/types';
 
 describe('localAlbumRepository', () => {
-    it('returns all albums', async () => {
+    it('returns all album summaries', async () => {
         const repository = new LocalAlbumRepository()
 
-        const albums = await repository.getAll()
+        const albumSummaries = await repository.getAll()
 
-        expect(albums).toEqual([
+        expect(albumSummaries).toEqual([
 			{
 				id: 'summer-wedding',
-				title: 'Summer Wedding'
+				title: 'Summer Wedding',
+				coverPhoto: {
+					id: 'ceremony-02',
+					key: 'summer-wedding/ceremony-02.jpg',
+					altText: 'Bride and groom exchanging rings at the altar',
+					width: 6000,
+					height: 4000
+				}
+
 			},
 			{
 				id: 'downtown-food',
-				title: 'Downtown Food'
+				title: 'Downtown Food',
+				coverPhoto: {
+					id: 'lunch-01',
+					key: 'downtown-food/lunch-01.jpg',
+					altText: 'yummy soup',
+					width: 6000,
+					height: 4000
+				}
 			}
 		]);
     })
@@ -33,23 +48,24 @@ describe('localAlbumRepository', () => {
 				photos: [{
 							id: 'ceremony-01',
 							key: 'summer-wedding/ceremony-01.jpg',
-							alt_text: 'Bride and groom exchanging rings at the altar',
+							altText: 'Bride and groom exchanging rings at the altar',
 							width: 6000,
 							height: 4000
 						},
 						{
 							id: 'ceremony-02',
 							key: 'summer-wedding/ceremony-02.jpg',
-							alt_text: 'Bride and groom exchanging rings at the altar',
+							altText: 'Bride and groom exchanging rings at the altar',
 							width: 6000,
 							height: 4000
 						}
-					]
+					],
+				coverPhotoId: 'ceremony-02'
 			}
 		);
     })
 
-	it('returns an does-not-exist if id DNE', async () => {
+	it('returns does-not-exist if id DNE', async () => {
         const repository = new LocalAlbumRepository()
 
         const album = await repository.getById('does-not-exist')
