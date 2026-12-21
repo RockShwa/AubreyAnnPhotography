@@ -2,7 +2,7 @@ import { AlbumRepository } from "./album-repository";
 import { Album, AlbumSummary } from "./types";
 
 export class LocalAlbumRepository implements AlbumRepository {
-	localAlbums: Album[] = [{
+	private localAlbums: Album[] = [{
 				id: 'summer-wedding',
 				title: 'Summer Wedding',
 				description: 'wedding in the summertime',
@@ -40,31 +40,19 @@ export class LocalAlbumRepository implements AlbumRepository {
 	]
 
     async getAll(): Promise<AlbumSummary[]> { // want getAll() to return a list of Album summaries for the albums page
-        return [
-            {
-				id: 'summer-wedding',
-				title: 'Summer Wedding',
-				coverPhoto: {
-							id: 'ceremony-02',
-							key: 'summer-wedding/ceremony-02.jpg',
-							altText: 'Bride and groom exchanging rings at the altar',
-							width: 6000,
-							height: 4000
-						}
-			},
-			{
-				id: 'downtown-food',
-				title: 'Downtown Food',
-				coverPhoto: {
-							id: 'lunch-01',
-							key: 'downtown-food/lunch-01.jpg',
-							altText: 'yummy soup',
-							width: 6000,
-							height: 4000
-						}
+        const summaries: AlbumSummary[] = this.localAlbums.map((album) => {
+			const cPhoto = album.photos.find((photo) => photo.id === album.coverPhotoId)
+
+			if (!cPhoto) {
+				throw new Error(`The cover photo id ${album.coverPhotoId} does not exist as a photo in the album`)
 			}
-        ]
+
+			return {id: album.id, title: album.title, coverPhoto: cPhoto}
+		})
+
+		return summaries
     }
+
 	async getById(id: string): Promise<Album | null> {
 		const albums = this.localAlbums;
 		// can use find because albums is a LIST - so you find whichever album's id matches the given one
