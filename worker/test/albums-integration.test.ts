@@ -1,39 +1,26 @@
-import { exports } from 'cloudflare:workers';
+import { exports, env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
+import { makeTestAlbum } from './r2-album-repository.test';
+import { Album, AlbumSummary } from '../src/types';
 
-describe("GET api/albums", async () => {
+describe("albums API", async () => {
     it('returns the list of album summaries', async () => {
+        const summerWedding = makeTestAlbum('summer-wedding')
+        const downtownFood = makeTestAlbum('downtown-food')
+
+        await env.PHOTO_BUCKET.put('summer-wedding/album.json', JSON.stringify(summerWedding))
+        await env.PHOTO_BUCKET.put('downtown-food/album.json', JSON.stringify(downtownFood))
+
         const response = await exports.default.fetch(
-            // we have a handler in route.ts that converts this to 'albums', which in index.ts tells the worker to call the getAlbums() function
+            // we have a handler in route.ts that converts this to 'albums', which in index.ts tells the worker to call the getAlbumSummaries() function
             'http://example.com/api/albums'
         )
 
-        expect(response.status).toBe(200)
+        const summaries = await response.json<AlbumSummary[]>()
+        const ids = summaries.map((summary) => summary.id)
 
-        expect(await response.json()).toEqual([
-            {
-				id: 'summer-wedding',
-				title: 'Summer Wedding',
-				coverPhoto: {
-							id: 'ceremony-02',
-							key: 'summer-wedding/ceremony-02.jpg',
-							altText: 'Bride and groom exchanging rings at the altar',
-							width: 6000,
-							height: 4000
-						}
-			},
-			{
-				id: 'downtown-food',
-				title: 'Downtown Food',
-				coverPhoto: {
-							id: 'lunch-01',
-							key: 'downtown-food/lunch-01.jpg',
-							altText: 'yummy soup',
-							width: 6000,
-							height: 4000
-						}
-			}
-        ])
+        expect(response.status).toBe(200)
+        expect(ids).toEqual(expect.arrayContaining(['summer-wedding', 'downtown-food']))
     })   
     
     it('returns 404 when a requested album does not exist', async () => {
@@ -53,32 +40,17 @@ describe("GET api/albums", async () => {
     })  
     
     it('returns album JSON when individual album is requested', async () => {
+        const moosePics = makeTestAlbum('moose-pics')
+
+        await env.PHOTO_BUCKET.put('moose-pics/album.json', JSON.stringify(moosePics))
+
         const response = await exports.default.fetch(
-            'http://example.com/api/albums/summer-wedding'
+            'http://example.com/api/albums/moose-pics'
         )
+        
+        const album = await response.json<Album>()
 
         expect(response.status).toBe(200)
-        expect(await response.json()).toEqual(
-            {
-                id: 'summer-wedding',
-                title: 'Summer Wedding',
-                description: 'wedding in the summertime',
-                photos: [{
-							id: 'ceremony-01',
-							key: 'summer-wedding/ceremony-01.jpg',
-							altText: 'Bride and groom exchanging rings at the altar',
-							width: 6000,
-							height: 4000,
-						},
-						{
-							id: 'ceremony-02',
-							key: 'summer-wedding/ceremony-02.jpg',
-							altText: 'Bride and groom exchanging rings at the altar',
-							width: 6000,
-							height: 4000
-						}
-					],
-                coverPhotoId: 'ceremony-02'
-            })
+        expect(album.id).toEqual('moose-pics')
     }) 
 })

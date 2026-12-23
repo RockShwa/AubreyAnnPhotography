@@ -1,4 +1,5 @@
 import { AlbumRepository } from "./album-repository";
+import { makeSummaries } from "./albums";
 import { Album, AlbumSummary } from "./types";
 
 export class LocalAlbumRepository implements AlbumRepository {
@@ -40,17 +41,7 @@ export class LocalAlbumRepository implements AlbumRepository {
 	]
 
     async getAll(): Promise<AlbumSummary[]> { // want getAll() to return a list of Album summaries for the albums page
-        const summaries: AlbumSummary[] = this.localAlbums.map((album) => {
-			const cPhoto = album.photos.find((photo) => photo.id === album.coverPhotoId)
-
-			if (!cPhoto) {
-				throw new Error(`The cover photo id ${album.coverPhotoId} does not exist as a photo in the album`)
-			}
-
-			return {id: album.id, title: album.title, coverPhoto: cPhoto}
-		})
-
-		return summaries
+        return makeSummaries(this.localAlbums)
     }
 
 	async getById(id: string): Promise<Album | null> {

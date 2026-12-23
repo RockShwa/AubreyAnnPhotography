@@ -16,14 +16,13 @@ import { healthHandler } from "./health-handler";
 import { LocalAlbumRepository } from "./local-album-repository";
 import { routeRequest } from "./router";
 import { albumHandler } from "./album-handler";
-
-// dummy repo, can switch later to the actual R2 repo with photos after testing!
-const repository = new LocalAlbumRepository()
+import { R2AlbumRepository } from "./r2-album-repository";
 
 export default {
 	// waiting for a promise (response) -> fetch calls on the Worker, so this is testing
 	// if the Worker can respond if it finds a path in the given url
 	async fetch(request, env, ctx): Promise<Response> {
+		const repository = new R2AlbumRepository(env.PHOTO_BUCKET)
 		const route = routeRequest(request)
 
 		if (typeof route === 'object') {
