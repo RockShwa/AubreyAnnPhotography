@@ -13,20 +13,26 @@
 
 import { albumsHandler } from "./albums-handler";
 import { healthHandler } from "./health-handler";
-import { LocalAlbumRepository } from "./local-album-repository";
 import { routeRequest } from "./router";
 import { albumHandler } from "./album-handler";
 import { R2AlbumRepository } from "./r2-album-repository";
+import { R2PhotoRepository } from "./r2-photo-repository";
+import { photoHandler } from "./photo-handler";
 
 export default {
 	// waiting for a promise (response) -> fetch calls on the Worker, so this is testing
 	// if the Worker can respond if it finds a path in the given url
 	async fetch(request, env, ctx): Promise<Response> {
-		const repository = new R2AlbumRepository(env.PHOTO_BUCKET)
+		const albumRepository = new R2AlbumRepository(env.PHOTO_BUCKET)
+		const photoRepository = new R2PhotoRepository(env.PHOTO_BUCKET)
 		const route = routeRequest(request)
 
-		if (typeof route === 'object') {
-			return albumHandler(repository, route.id)
+		if (typeof route === 'object' && route.type === 'album') {
+			return albumHandler(albumRepository, route.id)
+		}
+
+		if (typeof route === 'object' && route.type === 'photo') {
+			return photoHandler(photoRepository, route.albumId, route.filename)
 		}
 	
 		switch (route) {
@@ -34,7 +40,7 @@ export default {
 				return healthHandler();
 
 			case 'albums':
-				return albumsHandler(repository);	
+				return albumsHandler(albumRepository);	
 
 			default:
 				return new Response('Not Found', {

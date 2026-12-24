@@ -6,3 +6,8 @@ This project is a photography studio website that showcases public photography w
 - To start Svelte development server: bun run dev in the frontend directory
 - To start Wrangler worker: npm run dev in the worker directory
 - To run unit tests: bun run test in the frontend directory (Vitest)
+
+## Convention for albums and photos
+- Bucket key format: <album-id>/album.json
+- Albums stored in: api/albums/<album-id>
+- Photos stored in: api/photos/<album-id>/<photo-filename>

@@ -19,3 +19,8 @@ export type AlbumSummary = {
     title: string,
     coverPhoto: Photo
 }
+
+export type SimplePhoto = {
+    body: ReadableStream,
+    contentType: string
+}
