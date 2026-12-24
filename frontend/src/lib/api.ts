@@ -1,0 +1,27 @@
+import { API_URL } from "./config";
+import type { AlbumSummary, Album } from "./types";
+
+// fetchFn is just an optional argument to pass for testing when I want to pass fake fetch
+export async function getAlbumSummaries(fetchFn: (url: string) => Promise<Response> = fetch): Promise<AlbumSummary[]> {
+    const response = await fetchFn(`${API_URL}/api/albums`)
+    if (response.ok) {
+        return response.json()
+    } else {
+        throw new Error(`The url does not exist, response status ${response.status}`)
+    }
+}
+
+export async function getAlbum(id: string, fetchFn: (url: string) => Promise<Response> = fetch): Promise<Album | null> {
+    const response = await fetchFn(`${API_URL}/api/albums/${id}`) // get album response
+    if (response.ok) {
+        return response.json()
+    } else if (response.status === 404) {
+        return null
+    } else {
+        throw new Error(`The url does not exist, response status ${response.status}`)
+    }
+}
+
+export function photoURL(key: string): string {
+    return `${API_URL}/api/photos/${key}`
+}

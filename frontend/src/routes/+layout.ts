@@ -1,0 +1,1 @@
+export const ssr = false // data fetched in browser, meaning reloading the page will address new changes and we don't have to rebuild
