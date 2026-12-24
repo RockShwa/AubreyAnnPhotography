@@ -18,12 +18,12 @@ import { albumHandler } from "./album-handler";
 import { R2AlbumRepository } from "./r2-album-repository";
 import { R2PhotoRepository } from "./r2-photo-repository";
 import { photoHandler } from "./photo-handler";
+import { addCorsHeaders } from "./cors";
 
-export default {
-	// waiting for a promise (response) -> fetch calls on the Worker, so this is testing
-	// if the Worker can respond if it finds a path in the given url
-	async fetch(request, env, ctx): Promise<Response> {
-		const albumRepository = new R2AlbumRepository(env.PHOTO_BUCKET)
+// waiting for a promise (response) -> fetch calls on the Worker, so this is testing
+// if the Worker can respond if it finds a path in the given url
+async function handleRequest(request: Request, env: any): Promise<Response> {
+	const albumRepository = new R2AlbumRepository(env.PHOTO_BUCKET)
 		const photoRepository = new R2PhotoRepository(env.PHOTO_BUCKET)
 		const route = routeRequest(request)
 
@@ -47,6 +47,14 @@ export default {
 					status: 404
 				})	
 		}
+}
+
+export default {
+
+	async fetch(request, env, ctx): Promise<Response> {
+		// basically this just passes every single request through the Cors check, ensuring that it has the correct stamp before it can move on
+		const response = await handleRequest(request, env)
+		return addCorsHeaders(request, response, ['http://localhost:5173'])
 		 
 	},
 } satisfies ExportedHandler<Env>;

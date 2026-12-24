@@ -17,7 +17,7 @@ describe("photos API", async () => {
 
         expect(response.status).toBe(200)
         // later the 'some data' will actually be real photo data, but we'll be using smth else. This is just for testing.
-        expect(response.text()).toEqual('fake image data')
+        expect(await response.text()).toEqual('some data')
         expect(response.headers.get('Content-Type')).toEqual('image/jpeg')
     }) 
 
