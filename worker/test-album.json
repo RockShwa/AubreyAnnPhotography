@@ -1,0 +1,15 @@
+{
+    "id": "test-album",
+    "title": "Test Album",
+    "description": "Testing the whole stack",
+    "photos": [
+        {
+            "id": "photo-01",
+            "key": "test-album/photo-01.jpg",
+            "altText": "profile picture",
+            "width": 6000,
+            "height": 4000
+        }
+    ],
+    "coverPhotoId": "photo-01"
+}

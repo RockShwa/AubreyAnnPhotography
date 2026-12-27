@@ -1,2 +1,11 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script lang="ts">
+    import AlbumCard from "$lib/components/AlbumCard.svelte";
+    let { data } = $props()
+</script>
+
+<!-- create a new card for each summary, the thing in parentheses is the unique id for each item, needed -->
+{#each data.albumSummaries as albumSummary (albumSummary.id)} 
+    <AlbumCard summary={albumSummary} />
+{:else}
+    <p> Album List is Empty! </p>
+{/each}

@@ -23,6 +23,7 @@ export default defineConfig({
 	test: {
 		include: ['src/**/*.test.ts'],
 		// this actually simulates a browser, kind of like mocking would, so you can test DOM elements
-		environment: 'jsdom'
+		environment: 'jsdom',
+		setupFiles: ['src/vitest-setup.ts']
 	}
 });
