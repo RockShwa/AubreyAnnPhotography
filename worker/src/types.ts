@@ -3,7 +3,8 @@ export type Album = {
     title: string,
     description: string,
     photos: Photo[],
-    coverPhotoId: string
+    coverPhotoId: string,
+    category: Category
 }
 
 export type Photo = {
@@ -17,10 +18,14 @@ export type Photo = {
 export type AlbumSummary = {
     id: string,
     title: string,
-    coverPhoto: Photo
+    coverPhoto: Photo,
+    category: Category
 }
 
 export type SimplePhoto = {
     body: ReadableStream,
     contentType: string
 }
+
+// When adding a new category, change here AND in the frontend types
+export type Category = 'couples' | 'restaurant-media' | 'portraits' | 'maternity' | 'events'

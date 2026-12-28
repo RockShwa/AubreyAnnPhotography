@@ -14,7 +14,7 @@ export async function makeSummaries(albums: Album[]): Promise<AlbumSummary[]> {
             throw new Error(`The cover photo id ${album.coverPhotoId} does not exist as a photo in the album`)
         }
 
-        return {id: album.id, title: album.title, coverPhoto: cPhoto}
+        return {id: album.id, title: album.title, coverPhoto: cPhoto, category: album.category}
     })
 
     return summaries

@@ -16,7 +16,8 @@ export function makeTestAlbum(id: string): Album {
             width: 6000,
             height: 4000
         }],
-        coverPhotoId: "test-01"
+        coverPhotoId: "test-01",
+        category: 'couples'
     }
 }
 
@@ -42,7 +43,8 @@ describe("r2 API", async () => {
                         height: 4000
                     }
                 ],
-            coverPhotoId: 'test-01'
+            coverPhotoId: 'test-01',
+            category: 'couples'
         })
     })
 
@@ -73,7 +75,8 @@ describe("r2 API", async () => {
                     altText: 'test',
                     width: 6000,
                     height: 4000
-                }
+                },
+                category: 'couples'
             }, 
             {
                 id: 'r2-test-album-b', 
@@ -84,7 +87,8 @@ describe("r2 API", async () => {
                     altText: 'test',
                     width: 6000,
                     height: 4000
-                }
+                },
+                category: 'couples'
             }
         ]))
     })
@@ -112,7 +116,8 @@ describe("r2 API", async () => {
                     altText: 'test',
                     width: 6000,
                     height: 4000
-                }
+                },
+                category: 'couples'
             }
         ]))
         // map essentially creates a new array of the same length with the new command (summary.id) to use instead

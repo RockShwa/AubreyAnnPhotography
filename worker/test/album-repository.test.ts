@@ -18,7 +18,8 @@ describe('localAlbumRepository', () => {
 					altText: 'Bride and groom exchanging rings at the altar',
 					width: 6000,
 					height: 4000
-				}
+				},
+				category: 'couples'
 
 			},
 			{
@@ -30,7 +31,8 @@ describe('localAlbumRepository', () => {
 					altText: 'yummy soup',
 					width: 6000,
 					height: 4000
-				}
+				},
+				category: 'restaurant-media'
 			}
 		]);
     })
@@ -60,7 +62,8 @@ describe('localAlbumRepository', () => {
 							height: 4000
 						}
 					],
-				coverPhotoId: 'ceremony-02'
+				coverPhotoId: 'ceremony-02',
+				category: 'couples'
 			}
 		);
     })

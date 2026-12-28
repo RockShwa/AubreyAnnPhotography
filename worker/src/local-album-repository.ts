@@ -22,7 +22,8 @@ export class LocalAlbumRepository implements AlbumRepository {
 							height: 4000
 						}
 					],
-				coverPhotoId: 'ceremony-02'
+				coverPhotoId: 'ceremony-02',
+				category: 'couples'
 			},
 			{
 				id: 'downtown-food',
@@ -36,7 +37,8 @@ export class LocalAlbumRepository implements AlbumRepository {
 							height: 4000
 						}
 					],
-				coverPhotoId: 'lunch-01'
+				coverPhotoId: 'lunch-01',
+				category: 'restaurant-media'
 			}
 	]
 

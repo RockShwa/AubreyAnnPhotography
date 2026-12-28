@@ -20,7 +20,8 @@ describe('albumshandler', () => {
 							altText: 'testing',
 							width: 6000,
 							height: 4000
-                        }
+                        },
+                        category: 'couples'
                     }
                 ]
             },
@@ -42,7 +43,8 @@ describe('albumshandler', () => {
                     altText: 'testing',
                     width: 6000,
                     height: 4000
-                }
+                },
+                category: 'couples'
             }])
         })
 })

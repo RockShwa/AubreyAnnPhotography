@@ -15,7 +15,8 @@ describe('albumHandler', () => {
                     title: 'Fake Album',
                     description: 'fake',
                     photos: [],
-                    coverPhotoId: 'fake-01'
+                    coverPhotoId: 'fake-01',
+                    category: 'couples'
                 }
             }
 
@@ -30,7 +31,8 @@ describe('albumHandler', () => {
                 title: 'Fake Album',
                 description: 'fake',
                 photos: [],
-                coverPhotoId: 'fake-01'
+                coverPhotoId: 'fake-01',
+                category: 'couples'
             })
     })
 
