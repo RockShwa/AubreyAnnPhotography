@@ -25,3 +25,8 @@ export async function getAlbum(id: string, fetchFn: (url: string) => Promise<Res
 export function photoURL(key: string): string {
     return `${API_URL}/api/photos/${key}`
 }
+
+export function filterByCategory(summaries: AlbumSummary[], category: string): AlbumSummary[] {
+    const filteredSummaries = summaries.filter((summary) => summary.category === category)
+    return filteredSummaries
+}

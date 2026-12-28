@@ -13,7 +13,8 @@ const albumSummaries: AlbumSummary[] = [
             altText: 'Bride and groom exchanging rings at the altar',
             width: 6000,
             height: 4000
-        }
+        },
+        category: 'couples'
     },
 ]
 
@@ -28,7 +29,8 @@ const album: Album = {
         width: 6000,
         height: 4000
     }],
-    coverPhotoId: 'ceremony-02'
+    coverPhotoId: 'ceremony-02',
+    category: 'couples'
 }
 
 // just returns whatever you give it, doing this because we assume fetch works and we're not testing that part

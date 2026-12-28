@@ -13,7 +13,8 @@ const summary: AlbumSummary = {
             altText: 'exchange rings',
             width: 4000,
             height: 6000
-        }
+        },
+        category: 'couples'
     }
 
 test('Component shows album title', () => {

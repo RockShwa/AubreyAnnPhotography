@@ -14,7 +14,8 @@ test('Two albums in the page data show titles', () => {
                 altText: 'exchange rings',
                 width: 4000,
                 height: 6000
-            }
+            },
+            category: 'couples'
         },
         {
             id: 'downtown-food',
@@ -26,6 +27,7 @@ test('Two albums in the page data show titles', () => {
                 width: 4000,
                 height: 6000
             },
+            category: 'restaurant-media'
         }
     ]
     // in the getAlbumSummaries() load on +page, the JSON is already summaries because they've been converted already and stored as summaries in /albums

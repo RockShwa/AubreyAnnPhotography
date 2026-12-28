@@ -28,4 +28,5 @@ export type SimplePhoto = {
 }
 
 // When adding a new category, change here AND in the frontend types
-export type Category = 'couples' | 'restaurant-media' | 'portraits' | 'maternity' | 'events'
+export const categories = ['couples', 'restaurant-media', 'portraits', 'maternity', 'events']
+export type Category = (typeof categories)[number]

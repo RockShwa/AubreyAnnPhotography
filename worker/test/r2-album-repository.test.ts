@@ -55,6 +55,32 @@ describe("r2 API", async () => {
         expect(await repo.getById('r2-test-ALBUM')).toEqual(null)
     })
 
+    it("throws an error when the album's category does not match one of the acceptable categories", async () => {
+        const testAlbum = {
+            id: 'r2-test-album-CATEGORY',
+            title: '',
+            description: '',
+            photos: [{
+                        id: 'test-01',
+                        key: 'r2-test-album-CATEGORY/test-01.jpg',
+                        altText: 'test',
+                        width: 6000,
+                        height: 4000
+                    }
+                ],
+            coverPhotoId: 'test-01',
+            category: 'moose'
+        }
+        await env.PHOTO_BUCKET.put('r2-test-album-CATEGORY/album.json', JSON.stringify(testAlbum))
+
+        const repo: AlbumRepository = new R2AlbumRepository(env.PHOTO_BUCKET)
+
+        // getById turns the id into the key, then returns the album
+        await expect(repo.getById('r2-test-album-CATEGORY')).rejects.toThrow()
+
+        await env.PHOTO_BUCKET.delete('r2-test-album-CATEGORY/album.json')
+    })
+
     it("returns album summaries when getAll() called on r2 repository", async () => {
         const testAlbumA: Album = makeTestAlbum('r2-test-album-a')
         const testAlbumB: Album = makeTestAlbum('r2-test-album-b')

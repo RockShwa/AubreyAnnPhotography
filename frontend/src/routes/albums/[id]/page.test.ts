@@ -22,7 +22,8 @@ test('An album that exists shows its title, description and photos', () => {
             width: 4000,
             height: 6000
         }],
-        coverPhotoId: 'ceremony-01'
+        coverPhotoId: 'ceremony-01',
+        category: 'couples'
     }
     // in the getAlbumSummaries() load on +page, the JSON is already summaries because they've been converted already and stored as summaries in /albums
     render(Page, { props: {data: {album} } })

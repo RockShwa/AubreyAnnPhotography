@@ -21,7 +21,8 @@ const album: Album = {
         width: 4000,
         height: 6000
     }],
-    coverPhotoId: 'ceremony-01'
+    coverPhotoId: 'ceremony-01',
+    category: 'couples'
 }
 
 test('load function returns album if it exists', async () => {

@@ -1,6 +1,7 @@
+import { throwDeprecation } from "node:process";
 import { AlbumRepository } from "./album-repository";
 import { makeSummaries } from "./albums";
-import { AlbumSummary, Album } from "./types";
+import { AlbumSummary, Album, categories } from "./types";
 
 export class R2AlbumRepository implements AlbumRepository {
     private bucket: R2Bucket
@@ -34,6 +35,12 @@ export class R2AlbumRepository implements AlbumRepository {
             return null
         }
 
-        return r2ObjectAlbum.json<Album>()
+        const album = await r2ObjectAlbum.json<Album>()
+
+        if (!(categories.includes(album.category))) {
+            throw new Error(`The category ${album.category} is not a valid category`)
+        }
+
+        return album
     }
 }
