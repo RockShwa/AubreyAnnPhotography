@@ -1,11 +1,8 @@
 <script lang="ts">
-    import AlbumCard from "$lib/components/AlbumCard.svelte";
+	import AlbumGrid from '$lib/components/AlbumGrid.svelte';
+
     let { data } = $props()
 </script>
 
 <!-- create a new card for each summary, the thing in parentheses is the unique id for each item, needed -->
-{#each data.albumSummaries as albumSummary (albumSummary.id)} 
-    <AlbumCard summary={albumSummary} />
-{:else}
-    <p> Album List is Empty! </p>
-{/each}
+ <AlbumGrid albumSummaries={data.albumSummaries} emptyMessage='Album List is Empty!' />

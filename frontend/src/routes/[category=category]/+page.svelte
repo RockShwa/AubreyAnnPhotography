@@ -1,5 +1,5 @@
 <script lang="ts">
-    import AlbumCard from "$lib/components/AlbumCard.svelte";
+	import AlbumGrid from "$lib/components/AlbumGrid.svelte";
     import { categoryLabels } from "$lib/types";
     import type { PageData } from "./$types";
 
@@ -11,9 +11,5 @@
         {categoryLabels[data.category]}
     </h2>
 
-    {#each data.albumSummaries as summary (summary.id)}
-        <AlbumCard summary={summary} />
-    {:else}
-        <p> No albums have been added to this category </p>
-    {/each}
+    <AlbumGrid albumSummaries={data.albumSummaries} emptyMessage='No albums have been added to this category' />
 </div>
