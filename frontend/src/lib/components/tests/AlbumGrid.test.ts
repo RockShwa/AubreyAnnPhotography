@@ -1,7 +1,7 @@
 import type { AlbumSummary } from "$lib/types";
 import { render, screen } from "@testing-library/svelte";
 import { expect, test } from 'vitest';
-import AlbumGrid from "./AlbumGrid.svelte";
+import AlbumGrid from "../AlbumGrid.svelte";
 
 const emptyMessage = 'No albums have been added to this category'
 

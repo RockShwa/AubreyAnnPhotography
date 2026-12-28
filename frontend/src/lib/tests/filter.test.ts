@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { filterByCategory } from './api';
-import type { AlbumSummary } from './types';
+import { filterByCategory } from '$lib/api';
+import type { AlbumSummary } from '$lib/types';
 
 const summaries: AlbumSummary[] = [
     {

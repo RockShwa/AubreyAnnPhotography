@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/svelte";
-import AlbumCard from "./AlbumCard.svelte";
+import AlbumCard from "../AlbumCard.svelte";
 import { expect, test } from 'vitest';
 import type { AlbumSummary } from "$lib/types";
 import { photoURL } from "$lib/api";

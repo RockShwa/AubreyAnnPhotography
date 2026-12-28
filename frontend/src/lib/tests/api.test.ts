@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { API_URL } from './config';
-import type { Album, AlbumSummary } from './types';
-import { getAlbumSummaries, getAlbum, photoURL } from './api';
+import { API_URL } from '$lib/config';
+import type { Album, AlbumSummary } from '$lib/types';
+import { getAlbumSummaries, getAlbum, photoURL } from '$lib/api';
 
 const albumSummaries: AlbumSummary[] = [
     {
