@@ -12,7 +12,8 @@ export type Photo = {
     key: string, // lookup key, either a filename or R2 key
     altText: string,
     width: number,
-    height: number
+    height: number,
+    featured?: boolean
 }
 
 export type AlbumSummary = {

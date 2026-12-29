@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { API_URL } from '$lib/config';
-import type { Album, AlbumSummary } from '$lib/types';
-import { getAlbumSummaries, getAlbum, photoURL } from '$lib/api';
+import type { Album, AlbumSummary, Photo } from '$lib/types';
+import { getAlbumSummaries, getAlbum, photoURL, getFeaturedPhotos } from '$lib/api';
 
 const albumSummaries: AlbumSummary[] = [
     {
@@ -69,5 +69,32 @@ describe('test api functions', () => {
 
     it('returns the photoURL given the full photo key', () => {
         expect(photoURL('summer-wedding/ceremony-02.jpg')).toEqual(`${API_URL}/api/photos/summer-wedding/ceremony-02.jpg`)
+    })
+
+    it('returns the featured photos', async () => {
+        const photo: Photo = {
+            id: 'ceremony-02',
+            key: 'summer-wedding/ceremony-02.jpg',
+            altText: 'Bride and groom exchanging rings at the altar',
+            width: 6000,
+            height: 4000,
+            featured: true
+        }
+
+        const fakeFetch = vi.fn().mockResolvedValue(Response.json(photo))
+       
+        expect(await getFeaturedPhotos(fakeFetch)).toEqual(photo)
+        expect(fakeFetch).toHaveBeenCalledWith(`${API_URL}/api/albums/featured`)
+    })
+
+    it('returns null when album is not found', async () => {
+        const fakeFetch = vi.fn().mockResolvedValue(new Response('Not Found', {status: 404}))
+    
+        expect(await getFeaturedPhotos(fakeFetch)).toBeNull()
+    })
+
+    it('throws an error on other errors', async () => {
+        const fakeFetch = vi.fn().mockResolvedValue(new Response('Server Error', {status: 500}))
+        await expect(getFeaturedPhotos(fakeFetch)).rejects.toThrow()
     })
 })
