@@ -1,7 +1,7 @@
 import { exports, env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
 import { makeTestAlbum } from './r2-album-repository.test';
-import { Album, AlbumSummary } from '../src/types';
+import { Album, AlbumSummary, Photo } from '../src/types';
 
 describe("albums API", async () => {
     it('returns the list of album summaries', async () => {
@@ -53,4 +53,42 @@ describe("albums API", async () => {
         expect(response.status).toBe(200)
         expect(album.id).toEqual('moose-pics')
     }) 
+
+    it('returns featured photos when requested', async () => {
+        const lingKitchen: Album = {
+            id: 'ling-kitchen',
+            title: 'Ling Kitchen',
+            description: '',
+            photos: [{
+                id: 'food-02',
+                key: 'ling-kitchen/food-02.jpg',
+                altText: '',
+                width: 6000,
+                height: 4000,
+                featured: true
+            },
+            {
+                id: 'food-01',
+                key: 'ling-kitchen/food-01.jpg',
+                altText: '',
+                width: 6000,
+                height: 4000,
+            }],
+            coverPhotoId: 'food-02',
+            category: 'couples',
+        }
+
+        await env.PHOTO_BUCKET.put('ling-kitchen/album.json', JSON.stringify(lingKitchen))
+
+        const response = await exports.default.fetch(
+            'http://example.com/api/featured'
+        )
+        
+        const photos = await response.json<Photo[]>()
+        const photoIds = photos.map((photo) => photo.id)
+
+        expect(response.status).toBe(200)
+        expect(photoIds).toContain('food-02')
+        expect(photoIds).not.toContain('food-01')
+    })
 })

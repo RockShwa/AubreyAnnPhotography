@@ -1,7 +1,6 @@
-import { throwDeprecation } from "node:process";
 import { AlbumRepository } from "./album-repository";
 import { makeSummaries } from "./albums";
-import { AlbumSummary, Album, categories } from "./types";
+import { AlbumSummary, Album, categories, Photo } from "./types";
 
 export class R2AlbumRepository implements AlbumRepository {
     private bucket: R2Bucket
@@ -10,7 +9,7 @@ export class R2AlbumRepository implements AlbumRepository {
         this.bucket = r2b
     }
 
-    async getAll(): Promise<AlbumSummary[]> {
+    private async getAllAlbums(): Promise<Album[]> {
         const albums: Album[] = []
         // the delimeter means it will only grab each entry by the first slash, so summer-wedding/, not all the photos after
         const bucketListResult = await this.bucket.list({delimiter: "/"})
@@ -23,8 +22,12 @@ export class R2AlbumRepository implements AlbumRepository {
             }
             albums.push(album)
         }
-        
-        return await makeSummaries(albums)
+
+        return albums
+    }
+
+    async getAll(): Promise<AlbumSummary[]> {
+        return await makeSummaries(await this.getAllAlbums())
     }
 
     async getById(id: string): Promise<Album | null> {
@@ -42,5 +45,19 @@ export class R2AlbumRepository implements AlbumRepository {
         }
 
         return album
+    }
+
+    async getFeaturedPhotos(): Promise<Photo[]> {
+        let photos: Photo[] = []
+
+		for (const album of await this.getAllAlbums()) {
+			for (const photo of album.photos) {
+				if (photo.featured) {
+					photos.push(photo)
+				}
+			}
+		}
+
+		return photos
     }
 }

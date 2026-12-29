@@ -19,6 +19,7 @@ import { R2AlbumRepository } from "./r2-album-repository";
 import { R2PhotoRepository } from "./r2-photo-repository";
 import { photoHandler } from "./photo-handler";
 import { addCorsHeaders } from "./cors";
+import { featuredHandler } from "./featured-handler";
 
 // waiting for a promise (response) -> fetch calls on the Worker, so this is testing
 // if the Worker can respond if it finds a path in the given url
@@ -41,6 +42,9 @@ async function handleRequest(request: Request, env: any): Promise<Response> {
 
 			case 'albums':
 				return albumsHandler(albumRepository);	
+
+			case 'featured':
+				return featuredHandler(albumRepository)
 
 			default:
 				return new Response('Not Found', {

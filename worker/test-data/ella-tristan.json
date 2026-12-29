@@ -1,0 +1,23 @@
+{
+    "id": "ella-tristan",
+    "title": "Ella & Tristan",
+    "description": "These two make me believe in soulmates",
+    "photos": [
+        {
+            "id": "ET-01",
+            "key": "ella-tristan/ET-01.jpg",
+            "altText": "piggyback ride",
+            "width": 4000,
+            "height": 6000
+        },
+        {
+            "id": "ET-02",
+            "key": "ella-tristan/ET-02.jpg",
+            "altText": "flower in hair",
+            "width": 4000,
+            "height": 6000
+        }
+    ],
+    "coverPhotoId": "ET-01",
+    "category": "couples"
+}

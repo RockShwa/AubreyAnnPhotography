@@ -17,9 +17,10 @@ describe('localAlbumRepository', () => {
 					key: 'summer-wedding/ceremony-02.jpg',
 					altText: 'Bride and groom exchanging rings at the altar',
 					width: 6000,
-					height: 4000
+					height: 4000,
+					featured: true
 				},
-				category: 'couples'
+				category: 'couples',
 
 			},
 			{
@@ -59,11 +60,12 @@ describe('localAlbumRepository', () => {
 							key: 'summer-wedding/ceremony-02.jpg',
 							altText: 'Bride and groom exchanging rings at the altar',
 							width: 6000,
-							height: 4000
+							height: 4000,
+							featured: true
 						}
 					],
 				coverPhotoId: 'ceremony-02',
-				category: 'couples'
+				category: 'couples',
 			}
 		);
     })

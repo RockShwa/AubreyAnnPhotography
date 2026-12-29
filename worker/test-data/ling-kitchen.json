@@ -1,0 +1,23 @@
+{
+    "id": "ling-kitchen",
+    "title": "Ling Kitchen",
+    "description": "Michelin Recommended modern Asian Kitchen - Austin, TX",
+    "photos": [
+        {
+            "id": "LingKitchen-01",
+            "key": "ling-kitchen/LingKitchen-01.jpg",
+            "altText": "lobster",
+            "width": 4000,
+            "height": 6000
+        },
+        {
+            "id": "LingKitchen-02",
+            "key": "ling-kitchen/LingKitchen-02.jpg",
+            "altText": "pear dessert",
+            "width": 4000,
+            "height": 6000
+        }
+    ],
+    "coverPhotoId": "LingKitchen-02",
+    "category": "restaurant-media"
+}

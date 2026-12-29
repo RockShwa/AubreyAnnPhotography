@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { albumsHandler } from '../src/albums-handler';
 import { LocalAlbumRepository } from '../src/local-album-repository';
 import { AlbumRepository } from '../src/album-repository';
-import { AlbumSummary } from '../src/types';
+import { Photo } from '../src/types';
 
 
 describe('albumshandler', () => {
@@ -27,6 +27,9 @@ describe('albumshandler', () => {
             },
             async getById() {
                 return null
+            },
+            async getFeaturedPhotos(): Promise<Photo[]> {
+                    return []
             }
         }
 

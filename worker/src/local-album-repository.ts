@@ -1,6 +1,6 @@
 import { AlbumRepository } from "./album-repository";
 import { makeSummaries } from "./albums";
-import { Album, AlbumSummary } from "./types";
+import { Album, AlbumSummary, Photo } from "./types";
 
 export class LocalAlbumRepository implements AlbumRepository {
 	private localAlbums: Album[] = [{
@@ -19,7 +19,8 @@ export class LocalAlbumRepository implements AlbumRepository {
 							key: 'summer-wedding/ceremony-02.jpg',
 							altText: 'Bride and groom exchanging rings at the altar',
 							width: 6000,
-							height: 4000
+							height: 4000,
+							featured: true
 						}
 					],
 				coverPhotoId: 'ceremony-02',
@@ -50,5 +51,19 @@ export class LocalAlbumRepository implements AlbumRepository {
 		const albums = this.localAlbums;
 		// can use find because albums is a LIST - so you find whichever album's id matches the given one
 		return albums.find((album) => album.id === id) ?? null;
+	}
+
+	async getFeaturedPhotos(): Promise<Photo[]> {
+		let photos: Photo[] = []
+
+		for (const album of this.localAlbums) {
+			for (const photo of album.photos) {
+				if (photo.featured) {
+					photos.push(photo)
+				}
+			}
+		}
+
+		return photos
 	}
 }

@@ -11,3 +11,10 @@ This project is a photography studio website that showcases public photography w
 - Bucket key format: <album-id>/album.json
 - Albums stored in: api/albums/<album-id>
 - Photos stored in: api/photos/<album-id>/<photo-filename>
+
+## Putting Data into R2 Bucket
+Album:
+- bunx wrangler r2 object put aubrey-ann-photos/<album-name>/album.json --file ./test-data/<album-name>.json --content-type application/json --local
+
+Photo:
+- bunx wrangler r2 object put aubrey-ann-photos/<album-name>/<photo-name>.jpg --file ./test-data/<photo-name>.jpg --content-type image/jpeg --local

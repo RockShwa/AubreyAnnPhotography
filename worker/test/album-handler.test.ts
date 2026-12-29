@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AlbumRepository } from '../src/album-repository';
 import { albumHandler } from '../src/album-handler';
+import { Photo } from '../src/types';
 
 describe('albumHandler', () => {
     it('returns an album when id exists', async () => {
@@ -18,8 +19,11 @@ describe('albumHandler', () => {
                     coverPhotoId: 'fake-01',
                     category: 'couples'
                 }
-            }
+            },
 
+            async getFeaturedPhotos(): Promise<Photo[]> {
+                    return []
+            }
         }
         
         const response = await albumHandler(fakeRepository, 'fake-album');
@@ -44,6 +48,10 @@ describe('albumHandler', () => {
 
             async getById() {
                 return null
+            },
+
+            async getFeaturedPhotos(): Promise<Photo[]> {
+                return []
             }
         }
         

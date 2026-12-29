@@ -44,8 +44,12 @@ export function routeRequest(request: Request): Route {
         return 'albums'
     }
 
+    if (url.pathname === '/api/featured' && request.method === 'GET') {
+        return 'featured'
+    }
+
     return 'not-found'
 }
 
 export type Route =
-    'health' | 'albums' | 'not-found' | {type: 'album', id: string} | {type: 'photo', albumId: string, filename: string}
+    'health' | 'albums' | 'not-found' | {type: 'album', id: string} | {type: 'photo', albumId: string, filename: string} | 'featured'

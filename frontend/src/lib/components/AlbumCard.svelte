@@ -10,15 +10,15 @@
 
 <a href={resolve('/albums/[id]', {id: summary.id})}>
 
-    <h2>
-        {summary.title}
-    </h2>
-
-    <img
+    <img style="aspect-ratio: 3 / 3; width: 50%; object-fit: cover; border-radius: 15px;"
         src={photoURL(summary.coverPhoto.key)}
         alt={summary.coverPhoto.altText}
         width={summary.coverPhoto.width}
         height={summary.coverPhoto.height}
     />
+
+    <h2>
+        {summary.title}
+    </h2>
 
 </a>

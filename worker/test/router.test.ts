@@ -124,4 +124,18 @@ describe('routeRequest', () => {
 
         expect(routeRequest(request)).toEqual('not-found');
     });
+
+    it('returns featured when featured endpoint is valid', () => {
+        const request = new Request('http://example.com/api/featured');
+
+        expect(routeRequest(request)).toEqual('featured');
+    });
+
+    it('does not route POST requests to the featured endpoint', () => {
+        const request = new Request('http://example.com/api/featured', {
+            method: 'POST'
+        });
+
+        expect(routeRequest(request)).toEqual('not-found');
+    });
 })
