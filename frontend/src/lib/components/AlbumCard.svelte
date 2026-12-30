@@ -8,17 +8,42 @@
 
 <!-- Card has a title and cover image -->
 
-<a href={resolve('/albums/[id]', {id: summary.id})}>
+<div class='card'>
+    <a href={resolve('/albums/[id]', {id: summary.id})}>
+        <img
+            src={photoURL(summary.coverPhoto.key)}
+            alt={summary.coverPhoto.altText}
+            width={summary.coverPhoto.width}
+            height={summary.coverPhoto.height}
+        />
 
-    <img style="aspect-ratio: 3 / 3; width: 50%; object-fit: cover; border-radius: 15px;"
-        src={photoURL(summary.coverPhoto.key)}
-        alt={summary.coverPhoto.altText}
-        width={summary.coverPhoto.width}
-        height={summary.coverPhoto.height}
-    />
+        <h2 class="album-text">
+            {summary.title}
+        </h2>
 
-    <h2>
-        {summary.title}
-    </h2>
+    </a>
+</div>
 
-</a>
+<style>
+    .card {
+        background-color: #e0dedc;
+        padding: 16px
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .album-text {
+        font-family: 'Homemade Apple', serif;
+        font-weight: 600;
+        font-style: normal;
+        font-size: medium;
+        color: var(--text-color-brown);
+        text-align: center;
+        padding: 30px
+    }
+</style>

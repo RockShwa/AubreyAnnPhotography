@@ -31,12 +31,12 @@ export function filterByCategory(summaries: AlbumSummary[], category: string): A
     return filteredSummaries
 }
 
-export async function getFeaturedPhotos(fetchFn: (url: string) => Promise<Response> = fetch): Promise<Photo[] | null> {
-    const response = await fetchFn(`${API_URL}/api/albums/featured`)
+export async function getFeaturedPhotos(fetchFn: (url: string) => Promise<Response> = fetch): Promise<Photo[]> {
+    const response = await fetchFn(`${API_URL}/api/featured`)
     if (response.ok) {
         return response.json()
     } else if (response.status === 404) {
-        return null
+        return []
     } else {
         throw new Error(`The url does not exist, response status ${response.status}`)
     }

@@ -1,1 +1,12 @@
 @import 'tailwindcss';
+
+:root {
+    --background-cream: #f2eeec;
+    --text-color-brown: #544941
+}
+
+body {
+    background: #f2eeec;
+    margin: 0;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}

@@ -15,9 +15,9 @@
 <style>
     .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 		gap: 16px;
-        padding: 16px;
-        justify-content: flex-start;
+        padding-left: 30px;
+        padding-right: 30px;
     }
 </style>

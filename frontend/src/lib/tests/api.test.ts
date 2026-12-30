@@ -84,7 +84,7 @@ describe('test api functions', () => {
         const fakeFetch = vi.fn().mockResolvedValue(Response.json(photo))
        
         expect(await getFeaturedPhotos(fakeFetch)).toEqual(photo)
-        expect(fakeFetch).toHaveBeenCalledWith(`${API_URL}/api/albums/featured`)
+        expect(fakeFetch).toHaveBeenCalledWith(`${API_URL}/api/featured`)
     })
 
     it('returns null when album is not found', async () => {

@@ -41,5 +41,11 @@
 		"typescript-eslint": "^8.60.1",
 		"vite": "^8.0.16",
 		"vitest": "^5.0.2"
+	},
+	"dependencies": {
+		"@fontsource-variable/shantell-sans": "6.0.1",
+		"@fontsource/amatic-sc": "6.0.1",
+		"@fontsource/bangers": "6.0.1",
+		"@fontsource/homemade-apple": "6.0.0"
 	}
 }

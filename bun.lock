@@ -15,6 +15,12 @@
     "frontend": {
       "name": "frontend",
       "version": "0.0.1",
+      "dependencies": {
+        "@fontsource-variable/shantell-sans": "6.0.1",
+        "@fontsource/amatic-sc": "6.0.1",
+        "@fontsource/bangers": "6.0.1",
+        "@fontsource/homemade-apple": "6.0.0",
+      },
       "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@sveltejs/adapter-auto": "^7.0.1",
@@ -175,6 +181,14 @@
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
+
+    "@fontsource-variable/shantell-sans": ["@fontsource-variable/shantell-sans@6.0.1", "", {}, "sha512-S71cilY8x2XjrKvrsfSmvWg3/shseG6mhCqjEVpOYBFzkxXACT9vUTG1GAeTa3kRqy/qJR75wcPs38gkgahzBQ=="],
+
+    "@fontsource/amatic-sc": ["@fontsource/amatic-sc@6.0.1", "", {}, "sha512-mpREqH4MxPlDzFm1TNbjpcmIdHZ6gg7P8ae2MvOeBMBekg4wUU0RodJPwnUr/JgqeIUdiIfxIvSRYpzpGiF6HA=="],
+
+    "@fontsource/bangers": ["@fontsource/bangers@6.0.1", "", {}, "sha512-+QbakGst2q6I7Ko8DiSBINAulxuqDW+qZYjbcwINKTP+f4BHKTRAaX2hBKyyMiMWuQ/S9L/zYze3lGmv2gbAqg=="],
+
+    "@fontsource/homemade-apple": ["@fontsource/homemade-apple@6.0.0", "", {}, "sha512-3ICRn5sbEXNhVmEgwilg2S1awWwOW2sc9s0Rp1/BSkrIO7fMQvwvSmCFfjoFf1rGsRgMdvHGhY+M9CbElCejoQ=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

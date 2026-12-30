@@ -8,7 +8,8 @@
             "key": "ella-tristan/ET-01.jpg",
             "altText": "piggyback ride",
             "width": 4000,
-            "height": 6000
+            "height": 6000,
+            "featured": true
         },
         {
             "id": "ET-02",
