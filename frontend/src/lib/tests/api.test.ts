@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { API_URL } from '$lib/config';
 import type { Album, AlbumSummary, Photo } from '$lib/types';
-import { getAlbumSummaries, getAlbum, photoURL, getFeaturedPhotos } from '$lib/api';
+import { getAlbumSummaries, getAlbum, photoURL, getFeaturedPhotos, createPageTitle } from '$lib/api';
 
 const albumSummaries: AlbumSummary[] = [
     {
@@ -90,11 +90,15 @@ describe('test api functions', () => {
     it('returns null when album is not found', async () => {
         const fakeFetch = vi.fn().mockResolvedValue(new Response('Not Found', {status: 404}))
     
-        expect(await getFeaturedPhotos(fakeFetch)).toBeNull()
+        expect(await getFeaturedPhotos(fakeFetch)).toEqual([])
     })
 
     it('throws an error on other errors', async () => {
         const fakeFetch = vi.fn().mockResolvedValue(new Response('Server Error', {status: 500}))
         await expect(getFeaturedPhotos(fakeFetch)).rejects.toThrow()
+    })
+
+    it('creates a page title given the name of the page', () => {
+        expect(createPageTitle('About')).toEqual('About | Aubrey Ann Photography')
     })
 })

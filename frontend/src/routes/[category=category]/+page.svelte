@@ -1,10 +1,17 @@
 <script lang="ts">
+	import { createPageTitle } from "$lib/api";
 	import AlbumGrid from "$lib/components/AlbumGrid.svelte";
-    import { categoryLabels } from "$lib/types";
+	import { categoryDescriptions, categoryLabels } from "$lib/types";
+
     import type { PageData } from "./$types";
 
     let { data } : {data: PageData} = $props() 
 </script>
+
+<svelte:head>
+    <title> {createPageTitle(data.category)} </title>
+    <meta name="description" content={categoryDescriptions[data.category]} />
+</svelte:head>
 
 <div>
     <h2>

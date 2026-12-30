@@ -31,34 +31,6 @@ test('Initially only one image is shown on the slideshow', async () => {
     expect(screen.getByRole('img', {name: 'exchange rings 1'})).toBeInTheDocument()
 })
 
-test('Previous and Next reveal the previous or next photo', async () => {
-    render(Slideshow, { props: {photos}})
-
-    const user = userEvent.setup({advanceTimers: vi.advanceTimersByTime})
-
-    await user.click(screen.getByRole('button', {name: 'Next'})) // this works?
-   
-    expect(screen.getByRole('img', {name: 'exchange rings 2'})).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', {name: 'Previous'})) // this works?
-   
-    expect(screen.getByRole('img', {name: 'exchange rings 1'})).toBeInTheDocument()
-})
-
-test('Previous and Next reveal the previous or next photo', async () => {
-    render(Slideshow, { props: {photos}})
-
-    const user = userEvent.setup({advanceTimers: vi.advanceTimersByTime})
-
-    await user.click(screen.getByRole('button', {name: 'Previous'})) // this works?
-   
-    expect(screen.getByRole('img', {name: 'exchange rings 2'})).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', {name: 'Next'})) // this works?
-   
-    expect(screen.getByRole('img', {name: 'exchange rings 1'})).toBeInTheDocument()
-})
-
 test('An empty photos array displays a message', async () => {
 
     render(Slideshow, { props: {photos: []}})

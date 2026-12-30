@@ -30,7 +30,7 @@ test('There are 7 navigation links on the menu', () => {
 test('Brand link points to home', () => {
     render(SiteHeader)
 
-    expect(screen.getByText('Aubrey Ann Photography')).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', {name: 'aubrey ann photography'})).toHaveAttribute('href', '/')
 })
 
 test('Menu button exists in document and has the attribute aria-expanded=false to begin with', () => {

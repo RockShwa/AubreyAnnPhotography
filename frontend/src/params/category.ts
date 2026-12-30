@@ -1,7 +1,7 @@
 import { categories, type Category } from "$lib/types";
 
 export function match(param: string): param is Category { // if this returns true, the result is of type Category
-    if (categories.includes(param) || param === 'pricing' || param === 'about') {
+    if (categories.includes(param)) {
         return true
     } else {
         return false

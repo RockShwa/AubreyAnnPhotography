@@ -1,5 +1,5 @@
 import { API_URL } from "./config";
-import type { AlbumSummary, Album, Photo } from "./types";
+import { type AlbumSummary, type Album, type Photo, categories, categoryLabels } from "./types";
 
 // fetchFn is just an optional argument to pass for testing when I want to pass fake fetch
 export async function getAlbumSummaries(fetchFn: (url: string) => Promise<Response> = fetch): Promise<AlbumSummary[]> {
@@ -40,4 +40,11 @@ export async function getFeaturedPhotos(fetchFn: (url: string) => Promise<Respon
     } else {
         throw new Error(`The url does not exist, response status ${response.status}`)
     }
+}
+
+export function createPageTitle(name: string): string {
+    if (categories.includes(name)) {
+        return `${categoryLabels[name]} | Aubrey Ann Photography` 
+    }
+    return `${name} | Aubrey Ann Photography` 
 }

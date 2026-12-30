@@ -1,26 +1,31 @@
 <script lang="ts">
 	import AlbumGrid from '$lib/components/AlbumGrid.svelte';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
+	// import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import Slideshow from '$lib/components/Slideshow.svelte';
 	import aboutPhoto from '$lib/assets/about-me-collage.png'
 	import { resolve } from "$app/paths";
+	// import SiteFooter from '$lib/components/SiteFooter.svelte';
 
     let { data } = $props()
 </script>
 
+<svelte:head>
+    <title> Aubrey Ann Photography | Central Texas Photographer </title>
+    <meta name="description" content='Couples, Portraits, and Food Photographer based in Austin & College Station, TX'/>
+</svelte:head>
+
 <!-- create a new card for each summary, the thing in parentheses is the unique id for each item, needed -->
-<SiteHeader></SiteHeader>
 
 <Slideshow photos={data.featuredPhotos} />
 
 <div class="aboutMe">
-	<h2 class='headerText'> About Me </h2> 
+	<h2 class='header-text'> About Me </h2> 
 	<!-- Take some nice photos of me -->
 	<div class='aboutMeContent'>
 		<img src={aboutPhoto} alt='about me'>
 
 		<div class='aboutMeText'> 
-			<h2 class='headerText'> Hi, I'm Aubrey! </h2>
+			<h2 class='header-text'> Hi, I'm Aubrey! </h2>
 			<p class='paragraphText'> I'm an 18 year-old photographer who's picked up way too many hobbies over the years and passionately invested  
 				in real human stories. I grew up emerssed in the messy, beautiful and genuine people of Austin, TX and photography
 				connected me to these stories and people I loved. I carry this vision with me in every shoot: to capture 
@@ -33,7 +38,7 @@
 
 <!-- TODO: get featured albums - need to add featured to album type and implement that -->
 <div>
-	<h2 class='headerText'> Featured Albums </h2> 
+	<h2 class='header-text'> Featured Albums </h2> 
 
 	<AlbumGrid albumSummaries={data.albumSummaries} emptyMessage='Album List is Empty!' />
 </div>
@@ -50,7 +55,7 @@
 	padding-bottom: 30px;
 }
 
-.headerText {
+.header-text {
 	font-family: 'Homemade Apple', serif;
 	font-weight: 600;
 	font-style: normal;

@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/svelte";
 import { expect, test } from 'vitest';
 import Page from "./+page.svelte";
-import { categoryLabels, type AlbumSummary } from "$lib/types";
+import { categoryDescriptions, categoryLabels, type AlbumSummary } from "$lib/types";
+import { createPageTitle } from "$lib/api";
 
-test('A category page displays the category name and album summaries according to that category', () => {
-    const albumSummaries: AlbumSummary[] = [
+const albumSummaries: AlbumSummary[] = [
         {
             id: 'summer-wedding',
             title: 'Summer Wedding',
@@ -21,6 +21,8 @@ test('A category page displays the category name and album summaries according t
 
     const category = 'couples'
 
+test('A category page displays the category name and album summaries according to that category', () => {
+
     // load takes care of filtering
     render(Page, { props: {data: {category, albumSummaries} } })
 
@@ -30,4 +32,11 @@ test('A category page displays the category name and album summaries according t
     const elementArray = screen.getAllByRole('img')
     
     expect(elementArray.length).toEqual(1)
+})
+
+test('page title and description exists for category (Couples)', () => {
+    render(Page, { props: {data: {category, albumSummaries}}})
+
+    expect(document.title).toBe(createPageTitle(category))
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', categoryDescriptions[category])
 })
