@@ -5,6 +5,14 @@ import { expect, test, vi, afterEach, beforeEach } from 'vitest';
 import type { Photo } from "$lib/types";
 import { DELAY } from "$lib/config";
 
+beforeEach( () => {
+    vi.useFakeTimers()
+})
+
+afterEach( () => {
+    vi.useRealTimers()
+})
+
 const photos: Photo[] = [
     {
         id: 'ceremony-01',
@@ -91,13 +99,4 @@ test('One photo only does not advance timer', async () => {
     await vi.advanceTimersByTimeAsync(DELAY)
    
     expect(screen.getByRole('img', {name: 'exchange rings 1'})).toBeInTheDocument()
-})
-
-
-beforeEach( () => {
-    vi.useFakeTimers()
-})
-
-afterEach( () => {
-    vi.useRealTimers()
 })

@@ -1,10 +1,15 @@
 <script lang="ts">
     import { resolve } from "$app/paths";
 	import { categories, categoryLabels } from "$lib/types";
+    import { page } from "$app/state";
     // import '@fontsource/amatic-sc';
     import '@fontsource/homemade-apple';
 
     let open = $state(false)
+
+    function isCurrent(href: string) {
+        return href === page.url.pathname
+    }
 </script>
 
 <header class='header'>
@@ -19,14 +24,17 @@
                 <a class='link'
                     onclick={() => (open = false)}
                     href={resolve('/[category=category]', {category})}
+                    aria-current={isCurrent(resolve('/[category=category]', {category})) ? 'page' : undefined}
                 >
                     {categoryLabels[category]}
                 </a>
             {/each}
 
-            <a class='link' onclick={() => (open = false)} href={resolve('/about')}>About</a>
+            <a class='link' onclick={() => (open = false)} href={resolve('/about')}
+            aria-current={isCurrent('/about') ? 'page' : undefined}>About</a>
 
-            <a class='link' onclick={() => (open = false)} href={resolve('/pricing')}>Pricing</a>
+            <a class='link' onclick={() => (open = false)} href={resolve('/pricing')}
+            aria-current={isCurrent('/pricing') ? 'page' : undefined}>Pricing</a>
         </nav>
     </div>
 
@@ -106,5 +114,9 @@
             flex-direction: row;
             align-items: center;
         }
+    }
+
+    a[aria-current='page'] {
+        font-weight: 600
     }
 </style>

@@ -1,8 +1,21 @@
 import { render, screen, within } from "@testing-library/svelte";
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import SiteHeader from "../SiteHeader.svelte";
 import { categories, categoryLabels } from "$lib/types";
 import userEvent from "@testing-library/user-event";
+import { beforeEach } from "node:test";
+
+const mockPage = vi.hoisted(() => ({
+    url: {pathname: '/'}
+})) // allows you to create a mock constant
+
+vi.mock('$app/state', () => ({
+    page: mockPage
+}))
+
+beforeEach( () => {
+    mockPage.url.pathname = '/'
+})
 
 test('A navigation link exists on the header', () => {
     render(SiteHeader)
@@ -66,4 +79,22 @@ test('Clicking a link switches aria-expanded to false for the menu', async () =>
    
     expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'false')
 
+})
+
+test("Menu link highlighted when selected and others not highlighted", () => {
+    mockPage.url.pathname = '/couples'
+
+    render(SiteHeader)
+
+    // aria-current gives us something to style - tells us where the user is
+    expect(screen.getByRole('link', {name: 'Couples'})).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', {name: 'Events'})).not.toHaveAttribute('aria-current')
+})
+
+test("About also highlighted when selected", () => {
+    mockPage.url.pathname = '/about'
+
+    render(SiteHeader)
+
+    expect(screen.getByRole('link', {name: 'About'})).toHaveAttribute('aria-current', 'page')
 })
