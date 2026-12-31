@@ -18,3 +18,8 @@ Album:
 
 Photo:
 - bunx wrangler r2 object put aubrey-ann-photos/<album-name>/<photo-name>.jpg --file ./test-data/<photo-name>.jpg --content-type image/jpeg --local
+
+## Running tests
+- Within /worker: bunx run test
+- Within /frontend/src: bun run test
+- Within /tools/upload: bunx vitest run
