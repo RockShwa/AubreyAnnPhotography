@@ -1,4 +1,4 @@
-.jpg
+*.jpg
 
 # dependencies (bun install)
 node_modules
