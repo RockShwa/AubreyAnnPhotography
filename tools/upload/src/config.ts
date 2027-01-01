@@ -1,0 +1,1 @@
+export const MAX_LONG_EDGE = 2400 // in px
