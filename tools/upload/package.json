@@ -12,5 +12,11 @@
   },
   "dependencies": {
     "sharp": "^0.35.6"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "album:init": "bun run src/cli.ts init",
+    "album:upload": "bun run src/cli.ts upload"
   }
 }

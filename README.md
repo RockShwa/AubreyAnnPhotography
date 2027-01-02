@@ -22,4 +22,13 @@ Photo:
 ## Running tests
 - Within /worker: bunx run test
 - Within /frontend/src: bun run test
-- Within /tools/upload: bunx vitest run
+- Within /tools/upload: bunx vitest run or bun run test
+
+## Tools/upload Scripts
+Init:
+- bun run album:init "C:\Photos\Ella & Tristan"
+Upload
+- bun run album:upload "C:\Photos\Ella & Tristan"
+- bun run album:upload "C:\Photos\Ella & Tristan" --remote
+Typecheck
+- bun run typecheck

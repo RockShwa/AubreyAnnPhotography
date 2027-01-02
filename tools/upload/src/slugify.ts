@@ -1,5 +1,14 @@
 // turns folder name in a valid id
 
+export function isJpegFilename(name: string) {
+    const dot = name.lastIndexOf('.')
+    const extension = name.substring(dot + 1)
+
+    if (dot != -1 && (extension.toLowerCase() === 'jpeg' || extension.toLowerCase() === 'jpg')) {
+        return true
+    }
+}
+
 export function slugify(text: string): string {
 
     // trims outside space and makes lowercase
@@ -44,7 +53,7 @@ export function webFilename(originalName: string) {
         throw new Error('File does not have an extension')
     }
 
-    if (extension.toLowerCase() !== 'jpeg' && extension.toLowerCase() !== 'jpg') {
+    if (!isJpegFilename(originalName)) {
         throw new Error(`Extension ${extension} does not equal jpeg or jpg`)
     }
 
